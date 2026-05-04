@@ -1,0 +1,27 @@
+GREEN = "\u001B[92m"
+YELLOW = "\u001B[93m"
+RED = "\u001B[91m"
+CYAN = "\u001B[96m"
+WHITE = "\u001B[97m"
+BOLD = "\u001B[1m"
+RESET = "\u001B[0m"
+
+print(CYAN + BOLD + "=== Welcome to the Smart Budget Helper ===" + RESET)
+income = float(input(WHITE + "Enter your monthly income: " + RESET))
+expenses = float(input(WHITE + "Enter your total monthly expenses: " + RESET))
+savings = income - expenses
+
+if savings > (income * 0.2):
+    advice = "Great job! You're saving over 20%. Consider investing or building your emergency fund."
+    color = GREEN
+elif savings > 0:
+    advice = "You're in the green but try to cut small expenses to save more."
+    color = YELLOW
+else:
+    advice = "You're spending more than you make. Look for areas to reduce your expenses."
+    color = RED
+
+print(CYAN + "=" * 40 + RESET)
+print(BOLD + f"Monthly Savings: {color}${savings:.2f}{RESET}")
+print(color + f"AI Recommendation: {advice}" + RESET)
+print(CYAN + "=" * 40 + RESET)
